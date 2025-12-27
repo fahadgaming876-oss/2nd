@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Khushmeen 🤍</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:
+    radial-gradient(circle at top, rgba(255,0,80,0.15), transparent 60%),
+    linear-gradient(135deg,#05010d,#120018,#000);
+  font-family: "Georgia", serif;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.card{
+  width:90%;
+  max-width:520px;
+  padding:32px;
+  background:rgba(0,0,0,0.75);
+  border-radius:22px;
+  box-shadow:0 0 40px rgba(255,100,150,0.25);
+  animation:fade 0.8s ease;
+  position:relative;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h2,p{
+  line-height:1.8;
+}
+
+.glow{
+  color:#ffd1dc;
+  text-shadow:0 0 15px rgba(255,80,140,0.9);
+}
+
+button{
+  margin:22px 10px 0;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#noBtn{
+  background:#444;
+  position:absolute;
+}
+
+.corner{
+  position:fixed;
+  bottom:10px;
+  right:12px;
+  font-size:12px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4b4f4fae36.mp3">
+</audio>
+
+<div class="corner">follow @itz_fahad.22</div>
+
+<div class="card" id="box"></div>
+
+<script>
+let page = 1;
+const box = document.getElementById("box");
+
+function next(){
+  page++;
+  render();
+}
+
+function moveNo(){
+  const btn = document.getElementById("noBtn");
+  const x = Math.random() * 250 - 125;
+  const y = Math.random() * 150 - 75;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function render(){
+  if(page===1){
+    box.innerHTML=`
+    <h2 class="glow">Suno…</h2>
+    <p>
+    Kuch baatein lafzon ki mohtaaj nahi hoti,<br>
+    woh dil ki gehraai mein khud hi utar jaati hain…
+    </p>
+    <button onclick="next()">Aage ➜</button>
+    `;
+  }
+
+  if(page===2){
+    box.innerHTML=`
+    <p>
+    Tum se mil kar yeh yaqeen ho gaya,<br>
+    ke mohabbat sirf ek ehsaas nahi,<br>
+    balki ek poori kahani hoti hai…<br><br>
+    jo har saans ke saath likhi jaati hai 🌙
+    </p>
+    <button onclick="next()">Aage ➜</button>
+    `;
+  }
+
+  if(page===3){
+    box.innerHTML=`
+    <p>
+    Main daawa nahi karta ke main be-aib hoon,<br>
+    magar itna zaroor jaanta hoon…<br><br>
+    tumhari izzat,<br>
+    tumhari hifazat,<br>
+    aur tumhari muskurahat<br>
+    meri ibaadat ban sakti hai 🤍
+    </p>
+    <button onclick="next()">Aage ➜</button>
+    `;
+  }
+
+  if(page===4){
+    box.innerHTML=`
+    <p>
+    Agar zindagi ek safar hai,<br>
+    toh meri khwahish sirf itni si hai…<br><br>
+    ke har mod par tum ho,<br>
+    har andhere mein tum ho,<br>
+    aur har roshni tum se ho ✨
+    </p>
+    <button onclick="next()">Aage ➜</button>
+    `;
+  }
+
+  if(page===5){
+    box.innerHTML=`
+    <p class="glow">
+    Main mukammal nahi hoon,<br>
+    magar tumhare saath mukammal banna chahta hoon…
+    </p>
+    <p>
+    Main tumhara haath pakad kar<br>
+    har mushkil se ladna chahta hoon,<br>
+    bina shart, bina shikayat 🤍
+    </p>
+    <button onclick="next()">Aage ➜</button>
+    `;
+  }
+
+  if(page===6){
+    box.innerHTML=`
+    <h2 class="glow">Kya tum mera yeh proposal qubool karogi? 💍</h2>
+    <p class="glow">I love you, Khushmeen ❤️</p>
+
+    <button onclick="alert('🥹❤️ Tumne meri duniya roshan kar di')">
+      Yes 💖
+    </button>
+
+    <button id="noBtn" onmouseover="moveNo()">
+      No 🙈
+    </button>
+    `;
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
